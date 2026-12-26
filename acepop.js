@@ -1,4 +1,4 @@
-/* acepop v0.0.2pre 弹窗组件：类似 layer 的调用方式，零依赖（图标使用 Bootstrap Icons） */
+/* acepop v0.0.1 弹窗组件：类似 layer 的调用方式，零依赖（图标使用 Bootstrap Icons） */
 (function (global) {
     'use strict';
 
@@ -394,7 +394,7 @@
     });
 
     global.acepop = {
-        version: '0.0.2pre',
+        version: '0.0.1',
         open, alert, confirm, prompt, message, loading, sanitize,
         msg: message,
         close, closeAll,

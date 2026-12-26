@@ -1,6 +1,6 @@
 # acepop
 
-> 当前版本：`v0.0.2pre`
+> 当前版本：`v0.0.1`
 >
 > 版本号带 `pre` 的为预发布版本，可能不稳定，API、行为与代码可能随时修改；生产环境请使用已打 tag 的正式版本（如 `v0.0.1`）。
 
@@ -142,6 +142,27 @@ acepop.open({
   - `script` / `style` / `iframe` / `object` / `embed` / `svg` / `math` / `form` / `input` 等高危标签连同子节点直接丢弃；链接、图片等未知标签降级为纯文本。
 - 如需展示完全可信的自定义 HTML（如表单控件、带 class 的片段），可显式传 `sanitize: false`，或直接传 DOM 节点。
 - 也可单独调用 `acepop.sanitize(str)` 获取消毒后的 HTML 字符串。
+
+## 版本维护
+
+版本号统一维护在 `package.json` 的 `version` 字段。修改后运行：
+
+```bash
+npm run build
+```
+
+会自动同步到 `acepop.js`（头部注释与 `acepop.version`）、`acepop.css`、`README.md` 顶部与 `demo.html` 页脚。脚本使用 Node 内置模块，零依赖且可重复执行。
+
+发版时在 `build` 之后提交改动并打附注标签（`<version>` 为 `package.json` 中的版本号，不含 `v`）：
+
+```bash
+git add package.json scripts/sync-version.mjs acepop.js acepop.css README.md demo.html
+git commit -m "release v<version>"
+git tag -a v<version> -m "v<version>"
+git push origin <branch> --follow-tags
+```
+
+`--follow-tags` 只推送与本次提交关联的附注标签；打标签前请先确认 `npm run build` 的执行结果。
 
 ## 许可
 

@@ -1,0 +1,10 @@
+{
+  "name": "acepop",
+  "version": "0.0.1",
+  "description": "零依赖、类 layer 调用方式的轻量级 Web 弹窗组件",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/sync-version.mjs"
+  }
+}
