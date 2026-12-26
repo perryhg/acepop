@@ -1,0 +1,241 @@
+/* acepop v0.0.2pre 弹窗组件样式（独立，无外部依赖；图标使用 Bootstrap Icons） */
+.acepop-root {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    pointer-events: none;
+}
+
+.acepop-shade {
+    position: fixed;
+    inset: 0;
+    background: #64748b; /* 柔和灰蓝，透明度由 JS 控制，始终保留背景可见 */
+    pointer-events: auto;
+    transition: opacity .35s ease;
+}
+
+/* 消息弹窗的遮罩只做视觉压暗，背后页面仍可点击 */
+.acepop-shade--message {
+    pointer-events: none;
+}
+
+.acepop-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 48px);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, .28);
+    overflow: hidden;
+    pointer-events: auto;
+    animation: acepop-scale-in .28s ease;
+}
+
+.acepop-dialog.acepop-anim-fade {
+    animation: acepop-fade-in .28s ease;
+}
+
+.acepop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #e9eef6;
+    background: #f8fbff;
+}
+
+.acepop-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a2a44;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.acepop-close {
+    border: 0;
+    background: transparent;
+    color: #6c757d;
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 2px 6px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.acepop-close:hover {
+    background: #e7f1ff;
+    color: #0d6efd;
+}
+
+.acepop-body {
+    padding: 18px 20px;
+    color: #334155;
+    font-size: .94rem;
+    line-height: 1.65;
+    overflow: auto;
+    flex: 1;
+}
+
+.acepop-body .acepop-icon {
+    font-size: 1.75rem;
+    vertical-align: -.2em;
+    margin-right: 8px;
+}
+
+.acepop-icon--info { color: #0d6efd; }
+.acepop-icon--success { color: #198754; }
+.acepop-icon--error { color: #dc3545; }
+.acepop-icon--warning { color: #fd7e14; }
+.acepop-icon--question { color: #6f42c1; }
+
+.acepop-footer {
+    display: flex;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid #e9eef6;
+    background: #f8fbff;
+}
+
+.acepop-footer.acepop-btn-left { justify-content: flex-start; }
+.acepop-footer.acepop-btn-center { justify-content: center; }
+.acepop-footer.acepop-btn-right { justify-content: flex-end; }
+
+.acepop-btn {
+    min-width: 76px;
+    padding: 6px 16px;
+    border: 1px solid #0d6efd;
+    border-radius: 6px;
+    background: #0d6efd;
+    color: #fff;
+    font-size: .86rem;
+    cursor: pointer;
+    transition: opacity .15s ease, background .15s ease;
+}
+
+.acepop-btn:hover { opacity: .88; }
+.acepop-btn.acepop-btn-secondary {
+    background: #fff;
+    color: #52606d;
+    border-color: #d0d7e2;
+}
+.acepop-btn.acepop-btn-secondary:hover { background: #f1f5f9; }
+
+.acepop-input {
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: .9rem;
+}
+
+.acepop-iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    border: 0;
+    display: block;
+}
+
+/* 轻量消息提示（acepop.message） */
+.acepop-message-wrap {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 3100;
+}
+
+.acepop-message {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 380px;                       /* 与 acepop.alert() 默认宽度一致 */
+    min-width: 240px;
+    max-width: calc(100vw - 32px);
+    min-height: calc(8em + 38px);       /* 默认 5 行文字：5 × 1.6em 行高 + 上下 padding 36px + 边框 2px */
+    padding: 18px 32px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .7); /* 窗口本身较高透明度，可清晰看见背后内容 */
+    color: #1a2a44;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    border: 1px solid rgba(230, 235, 242, .9);
+    border-left: 5px solid #0d6efd;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .18);
+    pointer-events: auto;
+    animation: acepop-slide-down .2s ease;
+}
+
+.acepop-message .acepop-icon {
+    font-size: 1.35rem;
+}
+
+.acepop-message--success { border-left-color: #198754; }
+.acepop-message--error { border-left-color: #dc3545; }
+.acepop-message--warning { border-left-color: #fd7e14; }
+
+.acepop-message.is-leaving {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+/* 加载遮罩（acepop.loading） */
+.acepop-loading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, .72);
+    backdrop-filter: blur(2px);
+    color: #1a2a44;
+    pointer-events: auto;
+    z-index: 3200;
+    animation: acepop-fade-in .3s ease;
+}
+
+.acepop-spinner {
+    width: 38px;
+    height: 38px;
+    border: 3px solid #dbeafe;
+    border-top-color: #0d6efd;
+    border-radius: 50%;
+    animation: acepop-spin .8s linear infinite;
+}
+
+@keyframes acepop-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes acepop-scale-in {
+    from { opacity: 0; transform: translate(-50%, -48%) scale(.95); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes acepop-slide-down {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes acepop-spin {
+    to { transform: rotate(360deg); }
+}

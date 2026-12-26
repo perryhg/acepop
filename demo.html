@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>acepop 弹窗组件示例（类 layer 调用方式）</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./acepop.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #eef3fb 0%, #f8fafc 100%);
+            min-height: 100vh;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #0d6efd 0%, #4dabf7 100%);
+            color: #fff;
+            padding: 40px 0 34px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 20px rgba(13, 110, 253, .15);
+        }
+
+        .page-header h1 {
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .quick-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(6px);
+            border: 1px solid #e6ebf2;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 24px;
+        }
+
+        .quick-nav a {
+            font-size: .82rem;
+            text-decoration: none;
+            color: #52606d;
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        .quick-nav a:hover {
+            background: #e7f1ff;
+            color: #0d6efd;
+        }
+
+        .section-card {
+            background: #fff;
+            border: 1px solid #e6ebf2;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+            scroll-margin-top: 76px;
+            box-shadow: 0 2px 10px rgba(15, 35, 70, .03);
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1a2a44;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .section-title i {
+            color: #0d6efd;
+        }
+
+        .section-desc {
+            color: #6c757d;
+            font-size: .9rem;
+            margin-bottom: 18px;
+        }
+
+        .demo-label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: #52606d;
+            margin-bottom: 8px;
+        }
+
+        pre.code-block {
+            background: #f6f8fc;
+            border: 1px solid #e6ebf2;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: .84rem;
+            color: #2b3a55;
+            margin: 0;
+            overflow-x: auto;
+        }
+
+        footer {
+            text-align: center;
+            color: #6c757d;
+            padding: 18px 0 32px;
+            font-size: .88rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="page-header">
+        <div class="container">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-window-stack fs-1 me-3"></i>
+                <div>
+                    <h1 class="mb-1">acepop 弹窗组件示例</h1>
+                    <p class="mb-0">类 layer 式函数 API · acepop.message / alert / confirm / prompt / loading / open</p>
+                </div>
+            </div>
+            <a href="./README.md" class="btn btn-light btn-sm mt-3"><i class="bi bi-arrow-left me-1"></i> 查看 README</a>
+        </div>
+    </header>
+
+    <div class="container pb-3">
+        <nav class="quick-nav d-flex flex-wrap gap-1" aria-label="快速导航">
+            <a href="#quick">最简单调用</a>
+            <a href="#message">消息与图标</a>
+            <a href="#open">acepop.open 详解</a>
+            <a href="#api">API 速查</a>
+            <a href="#sanitize">富文本消毒</a>
+        </nav>
+
+        <!-- 1. 最简单调用 -->
+        <section id="quick" class="section-card">
+            <h2 class="section-title"><i class="bi bi-lightning-charge"></i> 1. 最简单调用</h2>
+            <p class="section-desc">组件命名为 <code>acepop</code>（避免与 layer 等库冲突），由 <code>./acepop.js</code> 与 <code>acepop.css</code> 提供，引入后直接调用即可。</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button class="btn btn-primary btn-sm" id="qMessage"><i class="bi bi-chat me-1"></i>acepop.message("hello")</button>
+                <button class="btn btn-danger btn-sm" id="qAlert"><i class="bi bi-exclamation-circle me-1"></i>acepop.alert("something wrong")</button>
+                <button class="btn btn-warning btn-sm" id="qConfirm"><i class="bi bi-question-circle me-1"></i>acepop.confirm(...)</button>
+                <button class="btn btn-success btn-sm" id="qPrompt"><i class="bi bi-input-cursor-text me-1"></i>acepop.prompt(...)</button>
+                <button class="btn btn-outline-primary btn-sm" id="qOpen"><i class="bi bi-window me-1"></i>acepop.open({...})</button>
+            </div>
+            <pre class="code-block">acepop.message('hello');
+acepop.alert('something wrong');
+acepop.confirm('确定删除这条记录吗？', { yes: () =&gt; acepop.message('已删除', { icon: 'success' }) });
+acepop.prompt('请输入项目名称', { value: '新项目', yes: value =&gt; acepop.message('输入：' + value) });
+const index = acepop.open({ title: '自定义弹窗', content: '&lt;p&gt;内容&lt;/p&gt;' });
+acepop.close(index);   // 按 index 关闭
+acepop.closeAll();     // 关闭所有</pre>
+        </section>
+
+        <!-- 2. 消息与图标 -->
+        <section id="message" class="section-card">
+            <h2 class="section-title"><i class="bi bi-info-circle"></i> 2. 消息提示、图标与加载层</h2>
+            <p class="section-desc"><code>acepop.message(msg, { time, icon, type, area, shade })</code> 默认 2.5 秒自动消失，弹窗宽 380px（与 <code>alert</code> 默认一致）、5 行文字高度；窗口背景 70% 白、遮罩默认 0.08，可清晰看见背后被遮住的内容，且遮罩不阻塞页面点击。图标支持 <code>1/2/3/4/5</code> 或 <code>info/success/error/warning/question</code>；下方提供约 50 字的后台长报错示例，可验证长文本自动换行与高度自适应。</p>
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="demo-label">不同消息类型</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-primary btn-sm" id="mInfo">info 消息</button>
+                        <button class="btn btn-outline-success btn-sm" id="mSuccess">success 消息</button>
+                        <button class="btn btn-outline-danger btn-sm" id="mError">error 消息</button>
+                        <button class="btn btn-outline-warning btn-sm" id="mWarning">warning 消息</button>
+                        <button class="btn btn-outline-secondary btn-sm" id="mLong">停留 5 秒</button>
+                        <button class="btn btn-outline-danger btn-sm" id="mLongError">长报错信息（约 50 字）</button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-label">alert 图标与加载层</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-success btn-sm" id="aSuccess">成功弹窗(icon:2)</button>
+                        <button class="btn btn-outline-warning btn-sm" id="aWarning">警告弹窗(icon:4)</button>
+                        <button class="btn btn-outline-danger btn-sm" id="aLongError">alert 长报错信息（约 50 字）</button>
+                        <button class="btn btn-outline-primary btn-sm" id="lShow">显示 loading</button>
+                        <button class="btn btn-outline-danger btn-sm" id="lClose">关闭 loading</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. acepop.open 详解 -->
+        <section id="open" class="section-card">
+            <h2 class="section-title"><i class="bi bi-sliders"></i> 3. acepop.open 完整配置</h2>
+            <p class="section-desc">支持自定义标题、宽高、按钮数组与回调、iframe、DOM 元素、自动关闭、遮罩控制及多弹窗叠加。</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button class="btn btn-primary btn-sm" id="oBasic">基础弹窗</button>
+                <button class="btn btn-outline-primary btn-sm" id="oCustom">多按钮 + 回调（返回 false 不关闭）</button>
+                <button class="btn btn-outline-info btn-sm" id="oIframe">iframe 弹窗</button>
+                <button class="btn btn-outline-success btn-sm" id="oDom">传入 DOM 元素</button>
+                <button class="btn btn-outline-warning btn-sm" id="oTime">3 秒自动关闭</button>
+                <button class="btn btn-outline-secondary btn-sm" id="oNoShadeClose">禁止点遮罩关闭</button>
+                <button class="btn btn-outline-danger btn-sm" id="oStack">叠加 3 个弹窗</button>
+                <button class="btn btn-danger btn-sm" id="oCloseAll">acepop.closeAll()</button>
+            </div>
+            <pre class="code-block">const index = acepop.open({
+    title: '编辑资料',
+    area: ['520px', 'auto'],
+    content: '&lt;p&gt;弹窗内容，可传 HTML 字符串、DOM 节点或 iframe 地址&lt;/p&gt;',
+    btn: ['保存', '取消', '更多'],
+    yes: (index, dialog) =&gt; { /* 保存；返回 false 则不关闭 */ },
+    btn2: index =&gt; acepop.message('已取消'),
+    btn3: index =&gt; acepop.message('更多操作'),
+    shade: 0.35,
+    shadeClose: true,
+    time: 0,          // 毫秒，0 表示不自动关闭
+    end: () =&gt; console.log('弹窗已关闭')
+});
+acepop.close(index);</pre>
+
+            <!-- 可供传入的 DOM 模板 -->
+            <div id="domSource" class="d-none">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-box-seam fs-4 text-primary"></i>
+                    <strong>来自页面 DOM 的内容</strong>
+                </div>
+                <p class="small text-secondary mb-0">把页面上已存在的元素直接传给 <code>content</code>，关闭弹窗后元素会回到原处（本例使用隐藏容器）。</p>
+            </div>
+        </section>
+
+        <!-- 4. API 速查 -->
+        <section id="api" class="section-card">
+            <h2 class="section-title"><i class="bi bi-table"></i> 4. API 速查</h2>
+            <p class="section-desc">所有打开类方法都返回整数 <code>index</code>，可用于 <code>acepop.close(index)</code>。</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle mb-0">
+                    <thead class="table-light">
+                        <tr><th style="width: 22%">方法</th><th style="width: 40%">常用参数</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>acepop.message(msg, opts)</code></td><td><code>time</code>、<code>icon</code>、<code>type</code>、<code>area</code>、<code>shade</code>、<code>html</code>、<code>sanitize</code>、<code>end</code></td><td>视口正中消息弹窗，默认宽 380px、5 行文字高、高透明背景（窗口 70% 白、遮罩 0.08），2.5 秒消失；别名 <code>acepop.msg</code></td></tr>
+                        <tr><td><code>acepop.alert(msg, opts)</code></td><td><code>title</code>、<code>icon</code>(默认 3)、<code>time</code>、<code>html</code>、<code>sanitize</code>、<code>yes</code></td><td>单按钮提示弹窗</td></tr>
+                        <tr><td><code>acepop.confirm(msg, opts)</code></td><td><code>title</code>、<code>icon</code>(默认 5)、<code>yes</code>、<code>cancel</code></td><td>确定 / 取消确认框</td></tr>
+                        <tr><td><code>acepop.prompt(msg, opts)</code></td><td><code>value</code>、<code>placeholder</code>、<code>yes(value, index)</code></td><td>带输入框的弹窗</td></tr>
+                        <tr><td><code>acepop.loading(msg, opts)</code></td><td><code>time</code>、<code>end</code></td><td>全屏加载层，配合 <code>acepop.close(index)</code></td></tr>
+                        <tr><td><code>acepop.open(opts)</code></td><td><code>title</code>、<code>content</code>、<code>area</code>、<code>btn</code>、<code>type</code>(2=iframe)、<code>shade</code>、<code>shadeClose</code>、<code>time</code>、<code>anim</code></td><td>通用弹窗，按钮回调顺序为 <code>yes / btn2 / btn3 ...</code></td></tr>
+                        <tr><td><code>acepop.close(index)</code></td><td>省略则关闭最上层</td><td>关闭指定弹窗并触发 <code>end</code></td></tr>
+                        <tr><td><code>acepop.closeAll(type)</code></td><td><code>'dialog' / 'message' / 'loading'</code></td><td>关闭全部（或指定类型）</td></tr>
+                        <tr><td><code>acepop.sanitize(html)</code></td><td><code>html</code></td><td>富文本白名单消毒，返回安全 HTML 字符串</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-secondary mt-3 mb-0"><i class="bi bi-shield-check me-1"></i>安全说明：纯文本默认转义；传 <code>html: true</code> 或 <code>open({ content })</code> 传 HTML 字符串时，默认自动执行 <code>acepop.sanitize()</code> 白名单消毒（仅保留普通排版标签、清除所有属性、丢弃高危标签及内容），仅内容完全可信时可设 <code>sanitize: false</code>。</p>
+        </section>
+
+        <!-- 5. 富文本与安全消毒 -->
+        <section id="sanitize" class="section-card">
+            <h2 class="section-title"><i class="bi bi-shield-check"></i> 5. 富文本与安全消毒</h2>
+            <p class="section-desc">富文本默认经过 <code>sanitize()</code>：只保留普通排版标签（如 <code>strong</code>、<code>em</code>、<code>p</code>、<code>ul</code>、<code>code</code> 等），清除所有属性，<code>script</code> / <code>iframe</code> / <code>img</code> / <code>svg</code> / <code>a</code> 等高危或非排版标签会被丢弃或降级为纯文本。</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button class="btn btn-outline-primary btn-sm" id="sAlert">alert 富文本（含高危标签）</button>
+                <button class="btn btn-outline-info btn-sm" id="sMessage">message 富文本</button>
+                <button class="btn btn-outline-secondary btn-sm" id="sResult">查看 sanitize() 结果</button>
+            </div>
+            <pre class="code-block" id="sanitizePreview">点击上方按钮，观察高危标签与属性被自动清除。</pre>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            acepop 弹窗组件 v0.0.2pre · <a href="./README.md" class="text-decoration-none">查看 README</a>
+        </div>
+    </footer>
+
+    <script src="./acepop.js"></script>
+    <script>
+        // 1. 最简单调用
+        document.getElementById('qMessage').addEventListener('click', () => acepop.message('hello'));
+        document.getElementById('qAlert').addEventListener('click', () => acepop.alert('something wrong'));
+        document.getElementById('qConfirm').addEventListener('click', () => acepop.confirm('确定删除这条记录吗？', {
+            yes: () => acepop.message('已删除', { icon: 'success', type: 'success' })
+        }));
+        document.getElementById('qPrompt').addEventListener('click', () => acepop.prompt('请输入项目名称', {
+            value: '新项目',
+            placeholder: '项目名',
+            yes: value => acepop.message('你输入的是：' + (value || '（空）'), { icon: 'info' })
+        }));
+        document.getElementById('qOpen').addEventListener('click', () => acepop.open({
+            title: '自定义弹窗',
+            content: '<p>这是通过 <code>acepop.open()</code> 打开的通用弹窗。</p>',
+            btn: ['知道了']
+        }));
+
+        // 2. 消息与图标
+        document.getElementById('mInfo').addEventListener('click', () => acepop.message('这是一条普通信息', { icon: 'info' }));
+        document.getElementById('mSuccess').addEventListener('click', () => acepop.message('保存成功！', { icon: 'success', type: 'success' }));
+        document.getElementById('mError').addEventListener('click', () => acepop.message('出错了，请重试', { icon: 'error', type: 'error' }));
+        document.getElementById('mWarning').addEventListener('click', () => acepop.message('磁盘空间不足', { icon: 'warning', type: 'warning' }));
+        document.getElementById('mLong').addEventListener('click', () => acepop.message('这条消息停留 5 秒', { time: 5000, icon: 1 }));
+        // 后台返回较长报错信息时：message 会自动超出 5 行高度并换行显示
+        document.getElementById('mLongError').addEventListener('click', () => acepop.message(
+            '服务器处理请求时发生异常：数据库连接超时，订单信息写入失败，请稍后重试或联系管理员并提供错误编号。',
+            { time: 6000, icon: 'error', type: 'error' }
+        ));
+        document.getElementById('aSuccess').addEventListener('click', () => acepop.alert('操作已完成，数据已同步。', { title: '成功', icon: 2 }));
+        document.getElementById('aWarning').addEventListener('click', () => acepop.alert('当前操作不可撤销，请谨慎继续。', { title: '注意', icon: 4 }));
+        // alert 长报错信息：默认 380px 宽，内容自动换行并自适应高度
+        document.getElementById('aLongError').addEventListener('click', () => acepop.alert(
+            '接口返回错误：当前账号没有访问该资源的权限，可能由于会话已过期或角色配置发生变更，请重新登录后再试。',
+            { title: '请求失败', icon: 3 }
+        ));
+        let loadingIndex = null;
+        document.getElementById('lShow').addEventListener('click', () => { loadingIndex = acepop.loading('正在处理请求...'); });
+        document.getElementById('lClose').addEventListener('click', () => { if (loadingIndex !== null) acepop.close(loadingIndex); });
+
+        // 3. acepop.open 详解
+        document.getElementById('oBasic').addEventListener('click', () => acepop.open({
+            title: '基础弹窗',
+            content: '<p>默认宽度 420px，高度自适应，点确定或右上角 × 关闭。</p>'
+        }));
+
+        document.getElementById('oCustom').addEventListener('click', () => acepop.open({
+            title: '多按钮与回调',
+            area: ['520px', 'auto'],
+            content: '<p>点击「校验」会返回 <code>false</code> 保持弹窗打开；点击「保存」则正常关闭。</p>',
+            btn: ['保存', '校验', '取消'],
+            yes: () => acepop.message('已保存', { icon: 'success', type: 'success' }),
+            btn2: () => { acepop.message('校验未通过，弹窗保持打开', { icon: 'warning', type: 'warning' }); return false; },
+            btn3: () => acepop.message('已取消')
+        }));
+
+        document.getElementById('oIframe').addEventListener('click', () => acepop.open({
+            title: 'iframe 弹窗（示例站点）',
+            type: 2,
+            content: 'https://example.com',
+            area: ['680px', '420px'],
+            btn: ['关闭']
+        }));
+
+        document.getElementById('oDom').addEventListener('click', () => acepop.open({
+            title: '传入 DOM 元素',
+            content: document.getElementById('domSource'),
+            btn: ['确定']
+        }));
+
+        document.getElementById('oTime').addEventListener('click', () => acepop.open({
+            title: '自动关闭',
+            content: '<p>3 秒后自动关闭（<code>time: 3000</code>）。</p>',
+            time: 3000
+        }));
+
+        document.getElementById('oNoShadeClose').addEventListener('click', () => acepop.open({
+            title: '禁止点击遮罩关闭',
+            content: '<p>设置了 <code>shadeClose: false</code>，需点击按钮或右上角 × 关闭。</p>',
+            shadeClose: false,
+            btn: ['关闭']
+        }));
+
+        document.getElementById('oStack').addEventListener('click', () => {
+            ['第 1 层', '第 2 层', '第 3 层'].forEach((label, i) => {
+                setTimeout(() => acepop.open({
+                    title: '叠加弹窗 ' + label,
+                    content: '<p>按 Esc 或点「关闭全部」可一并关闭。</p>',
+                    area: ['360px', 'auto'],
+                    shade: .1 + i * .05
+                }), i * 200);
+            });
+        });
+        document.getElementById('oCloseAll').addEventListener('click', () => acepop.closeAll());
+
+        // 5. 富文本与安全消毒
+        const unsafeHtml = '<p>富文本内容：<strong>加粗</strong>、<em>斜体</em>、<code>code</code> 会保留。</p>'
+            + '<script>alert("xss")<' + '/script>'
+            + '<img src="x" onerror="alert(1)">'
+            + '<a href="javascript:alert(1)" onclick="alert(1)">危险链接被降级为纯文本</a>'
+            + '<iframe src="https://example.com"></iframe>'
+            + '<ul><li>列表项 1</li><li>列表项 2</li></ul>';
+        document.getElementById('sAlert').addEventListener('click', () => {
+            acepop.alert(unsafeHtml, { title: '富文本消毒示例', icon: 1, html: true });
+            document.getElementById('sanitizePreview').textContent = acepop.sanitize(unsafeHtml);
+        });
+        document.getElementById('sMessage').addEventListener('click', () => {
+            acepop.message('<strong>富文本消息</strong>：<em>格式保留</em>，<script>alert(1)<' + '/script>高危标签已清除。', {
+                html: true, time: 4000
+            });
+        });
+        document.getElementById('sResult').addEventListener('click', () => {
+            document.getElementById('sanitizePreview').textContent = acepop.sanitize(unsafeHtml);
+        });
+    </script>
+</body>
+
+</html>
