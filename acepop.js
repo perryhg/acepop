@@ -163,7 +163,7 @@
         }
     }
 
-    // 居中消息弹窗：默认与 alert 等宽（380px）、5 行文字高度，半透明背景可看见背后内容
+    // 居中消息弹窗：默认与 alert 等宽（380px）、3 行文字高度，半透明背景可看见背后内容
     function message(msg, opts = {}) {
         const { time = 2500, icon = 'info', type = '', area = null, shade = 0.08,
             html = false, sanitize: doSanitize = true } = opts;
@@ -211,6 +211,14 @@
         }
         return index;
     }
+
+    // 语义化快捷消息：acepop.msg.success/info/warning/error(msg, opts)
+    const msg = {
+        success: (text, opts = {}) => message(text, Object.assign({ icon: 'success', type: 'success' }, opts)),
+        info: (text, opts = {}) => message(text, Object.assign({ icon: 'info', type: '' }, opts)),
+        warning: (text, opts = {}) => message(text, Object.assign({ icon: 'warning', type: 'warning' }, opts)),
+        error: (text, opts = {}) => message(text, Object.assign({ icon: 'error', type: 'error' }, opts))
+    };
 
     // 通用弹窗：acepop.open({ title, content, area, btn, yes, cancel, end, ... })
     function open(opts = {}) {
@@ -396,7 +404,7 @@
     global.acepop = {
         version: '0.0.2pre',
         open, alert, confirm, prompt, message, loading, sanitize,
-        msg: message,
+        msg,
         close, closeAll,
         closeTop: () => close()
     };

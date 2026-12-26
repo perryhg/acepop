@@ -4,12 +4,12 @@
 >
 > 版本号带 `pre` 的为预发布版本，可能不稳定，API、行为与代码可能随时修改；生产环境请使用已打 tag 的正式版本（如 `v0.0.1`）。
 
-一个零依赖、类 [layer](https://github.com/sentsin/layer) 调用方式的轻量级 Web 弹窗组件。提供 `acepop.message()`、`acepop.alert()`、`acepop.confirm()`、`acepop.prompt()`、`acepop.loading()` 与 `acepop.open()` 等函数式 API，用一行代码即可弹出消息或对话框。
+一个零依赖、类 [layer](https://github.com/sentsin/layer) 调用方式的轻量级 Web 弹窗组件。提供 `acepop.message()`、`acepop.msg.success()/info()/warning()/error()`、`acepop.alert()`、`acepop.confirm()`、`acepop.prompt()`、`acepop.loading()` 与 `acepop.open()` 等函数式 API，用一行代码即可弹出消息或对话框。
 
 ## 特性
 
 - 零 JavaScript 依赖，原生 ES6 编写，不依赖 jQuery / Bootstrap
-- 函数式调用，类似 layer：`acepop.message('hello')`、`acepop.alert('something wrong')`
+- 函数式调用，类似 layer：`acepop.message('hello')`、`acepop.msg.success('保存成功')`、`acepop.alert('something wrong')`
 - 支持消息提示、警示框、确认框、输入框、全屏加载层与通用自定义弹窗
 - 支持 iframe、DOM 节点、自定义宽高、多按钮回调、自动关闭、遮罩点击控制、多弹窗叠加
 - 按 `index` 精确关闭指定弹窗，或 `acepop.closeAll()` 一键关闭
@@ -34,6 +34,8 @@
 
 ```js
 acepop.message('hello');
+acepop.msg.success('保存成功');
+acepop.msg.error('提交失败');
 acepop.alert('something wrong');
 
 acepop.confirm('确定删除这条记录吗？', {
@@ -55,7 +57,8 @@ acepop.close(loadIndex);
 
 | 方法 | 说明 |
 | --- | --- |
-| `acepop.message(msg, opts)` | 视口正中消息弹窗，默认与 `alert` 等宽（380px）、5 行文字高度，窗口与遮罩高透明（窗口 70% 白、遮罩 `0.08`）可清晰看见背后内容，2.5 秒自动消失；别名 `acepop.msg` |
+| `acepop.message(msg, opts)` | 视口正中消息弹窗，默认与 `alert` 等宽（380px）、3 行文字高度，窗口与遮罩半透明（窗口 85% 白、遮罩 `0.08`），文字清晰且隐约可见背后内容，2.5 秒自动消失 |
+| `acepop.msg.success/info/warning/error(msg, opts)` | 语义化快捷消息对象，预置对应 `icon` 与 `type`，参数与 `message` 相同 |
 | `acepop.alert(msg, opts)` | 单按钮提示弹窗，默认错误图标 `3` |
 | `acepop.confirm(msg, opts)` | 确定 / 取消确认框，默认问号图标 `5` |
 | `acepop.prompt(msg, opts)` | 带输入框的弹窗，`yes(value, index, dialog)` |
@@ -73,7 +76,7 @@ acepop.close(loadIndex);
 | `title` | `'信息'` / `'提示'` / `'确认操作'` / `'请输入'` | 标题 |
 | `icon` | 见各方法 | `1` info、`2` success、`3` error、`4` warning、`5` question，或同名字符串 |
 | `time` | `0`（弹窗）/ `2500`（message） | 自动关闭毫秒数，`0` 表示不自动关闭 |
-| `area` | `['420px', 'auto']`（message 为 `['380px', '5行高']`） | 宽高，如 `['600px', '400px']` |
+| `area` | `['420px', 'auto']`（message 为 `['380px', '3行高']`） | 宽高，如 `['600px', '400px']` |
 | `shade` | `0.15` | 半透明遮罩透明度，范围 0.05~0.45；message 遮罩仅视觉压暗，不阻塞背后点击 |
 | `btn` | `['确定']` | 按钮文字数组，最多按 `btn` / `btn2` / `btn3`... 绑定回调 |
 | `yes` / `cancel` | `null` | 确定与取消回调；回调返回 `false` 可阻止关闭 |

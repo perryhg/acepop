@@ -156,7 +156,7 @@ acepop.closeAll();     // 关闭所有</pre>
         <!-- 2. 消息与图标 -->
         <section id="message" class="section-card">
             <h2 class="section-title"><i class="bi bi-info-circle"></i> 2. 消息提示、图标与加载层</h2>
-            <p class="section-desc"><code>acepop.message(msg, { time, icon, type, area, shade })</code> 默认 2.5 秒自动消失，弹窗宽 380px（与 <code>alert</code> 默认一致）、5 行文字高度；窗口背景 70% 白、遮罩默认 0.08，可清晰看见背后被遮住的内容，且遮罩不阻塞页面点击。图标支持 <code>1/2/3/4/5</code> 或 <code>info/success/error/warning/question</code>；下方提供约 50 字的后台长报错示例，可验证长文本自动换行与高度自适应。</p>
+            <p class="section-desc"><code>acepop.message(msg, { time, icon, type, area, shade })</code> 默认 2.5 秒自动消失，弹窗宽 380px（与 <code>alert</code> 默认一致）、3 行文字高度；窗口背景 85% 白、遮罩默认 0.08，文字更清晰且隐约可见背后内容，且遮罩不阻塞页面点击。图标支持 <code>1/2/3/4/5</code> 或 <code>info/success/error/warning/question</code>；下方提供后台长报错与超长消息示例，可验证长文本自动换行与高度自适应。</p>
             <div class="row g-3">
                 <div class="col-lg-6">
                     <div class="demo-label">不同消息类型</div>
@@ -167,6 +167,7 @@ acepop.closeAll();     // 关闭所有</pre>
                         <button class="btn btn-outline-warning btn-sm" id="mWarning">warning 消息</button>
                         <button class="btn btn-outline-secondary btn-sm" id="mLong">停留 5 秒</button>
                         <button class="btn btn-outline-danger btn-sm" id="mLongError">长报错信息（约 50 字）</button>
+                        <button class="btn btn-outline-info btn-sm" id="mVeryLong">超长消息（多行自适应）</button>
                     </div>
                 </div>
                 <div class="col-lg-6">
@@ -177,6 +178,17 @@ acepop.closeAll();     // 关闭所有</pre>
                         <button class="btn btn-outline-danger btn-sm" id="aLongError">alert 长报错信息（约 50 字）</button>
                         <button class="btn btn-outline-primary btn-sm" id="lShow">显示 loading</button>
                         <button class="btn btn-outline-danger btn-sm" id="lClose">关闭 loading</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3 mt-1">
+                <div class="col-12">
+                    <div class="demo-label">语义化快捷消息 <code>acepop.msg.*</code></div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-success btn-sm" id="msgSuccess">msg.success()</button>
+                        <button class="btn btn-outline-primary btn-sm" id="msgInfo">msg.info()</button>
+                        <button class="btn btn-outline-warning btn-sm" id="msgWarning">msg.warning()</button>
+                        <button class="btn btn-outline-danger btn-sm" id="msgError">msg.error()</button>
                     </div>
                 </div>
             </div>
@@ -231,7 +243,8 @@ acepop.close(index);</pre>
                         <tr><th style="width: 22%">方法</th><th style="width: 40%">常用参数</th><th>说明</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>acepop.message(msg, opts)</code></td><td><code>time</code>、<code>icon</code>、<code>type</code>、<code>area</code>、<code>shade</code>、<code>html</code>、<code>sanitize</code>、<code>end</code></td><td>视口正中消息弹窗，默认宽 380px、5 行文字高、高透明背景（窗口 70% 白、遮罩 0.08），2.5 秒消失；别名 <code>acepop.msg</code></td></tr>
+                        <tr><td><code>acepop.message(msg, opts)</code></td><td><code>time</code>、<code>icon</code>、<code>type</code>、<code>area</code>、<code>shade</code>、<code>html</code>、<code>sanitize</code>、<code>end</code></td><td>视口正中消息弹窗，默认宽 380px、3 行文字高、半透明背景（窗口 85% 白、遮罩 0.08），2.5 秒消失</td></tr>
+                        <tr><td><code>acepop.msg.success/info/warning/error(msg, opts)</code></td><td>同 <code>message</code> 的参数，默认已带对应 <code>icon</code> 与 <code>type</code></td><td>语义化快捷消息对象，等价于预置图标与边框色的 <code>message</code></td></tr>
                         <tr><td><code>acepop.alert(msg, opts)</code></td><td><code>title</code>、<code>icon</code>(默认 3)、<code>time</code>、<code>html</code>、<code>sanitize</code>、<code>yes</code></td><td>单按钮提示弹窗</td></tr>
                         <tr><td><code>acepop.confirm(msg, opts)</code></td><td><code>title</code>、<code>icon</code>(默认 5)、<code>yes</code>、<code>cancel</code></td><td>确定 / 取消确认框</td></tr>
                         <tr><td><code>acepop.prompt(msg, opts)</code></td><td><code>value</code>、<code>placeholder</code>、<code>yes(value, index)</code></td><td>带输入框的弹窗</td></tr>
@@ -290,13 +303,24 @@ acepop.close(index);</pre>
         document.getElementById('mError').addEventListener('click', () => acepop.message('出错了，请重试', { icon: 'error', type: 'error' }));
         document.getElementById('mWarning').addEventListener('click', () => acepop.message('磁盘空间不足', { icon: 'warning', type: 'warning' }));
         document.getElementById('mLong').addEventListener('click', () => acepop.message('这条消息停留 5 秒', { time: 5000, icon: 1 }));
-        // 后台返回较长报错信息时：message 会自动超出 5 行高度并换行显示
+        // 后台返回较长报错信息时：message 会自动超出 3 行高度并换行显示
         document.getElementById('mLongError').addEventListener('click', () => acepop.message(
             '服务器处理请求时发生异常：数据库连接超时，订单信息写入失败，请稍后重试或联系管理员并提供错误编号。',
             { time: 6000, icon: 'error', type: 'error' }
         ));
+        // 超长消息：默认 3 行最小高度，文本超出后自动换行并撑高弹窗
+        document.getElementById('mVeryLong').addEventListener('click', () => acepop.message(
+            '系统维护通知：为提升订单处理性能，平台将于今晚 23:00 至次日 02:00 进行数据库迁移与索引重建。期间订单提交、支付回调及报表导出可能出现短暂延迟，已提交的交易不受影响。请提前安排业务，如有疑问请联系运维值班人员，感谢配合。',
+            { time: 6000, icon: 'info' }
+        ));
         document.getElementById('aSuccess').addEventListener('click', () => acepop.alert('操作已完成，数据已同步。', { title: '成功', icon: 2 }));
         document.getElementById('aWarning').addEventListener('click', () => acepop.alert('当前操作不可撤销，请谨慎继续。', { title: '注意', icon: 4 }));
+        // 语义化快捷消息对象：acepop.msg.success / info / warning / error
+        document.getElementById('msgSuccess').addEventListener('click', () => acepop.msg.success('保存成功，数据已同步。'));
+        document.getElementById('msgInfo').addEventListener('click', () => acepop.msg.info('这是一条 info 快捷消息。'));
+        document.getElementById('msgWarning').addEventListener('click', () => acepop.msg.warning('磁盘空间不足，请及时清理。'));
+        document.getElementById('msgError').addEventListener('click', () => acepop.msg.error('提交失败，请稍后重试。'));
+
         // alert 长报错信息：默认 380px 宽，内容自动换行并自适应高度
         document.getElementById('aLongError').addEventListener('click', () => acepop.alert(
             '接口返回错误：当前账号没有访问该资源的权限，可能由于会话已过期或角色配置发生变更，请重新登录后再试。',

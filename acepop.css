@@ -167,10 +167,10 @@
     width: 380px;                       /* 与 acepop.alert() 默认宽度一致 */
     min-width: 240px;
     max-width: calc(100vw - 32px);
-    min-height: calc(8em + 38px);       /* 默认 5 行文字：5 × 1.6em 行高 + 上下 padding 36px + 边框 2px */
+    min-height: calc(4.8em + 38px);     /* 默认 3 行文字：3 × 1.6em 行高 + 上下 padding 36px + 边框 2px */
     padding: 18px 32px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, .7); /* 窗口本身较高透明度，可清晰看见背后内容 */
+    background: rgba(255, 255, 255, .85); /* 略带透明，文字更清晰同时隐约可见背后内容 */
     color: #1a2a44;
     font-size: 1.05rem;
     line-height: 1.6;
